@@ -28,7 +28,7 @@ model Deck{
   updatedAt     temporal.UpdatedAt
 }
 
-model card{
+model Card{
   id            Int                @id @default(autoincrement())
   front         String
   back          String
@@ -38,14 +38,4 @@ model card{
   corrects      Int
   createdAt     DateTime           @default(now()) @onCreate(now())
   updatedAt     temporal.UpdatedAt
-}
-
-model Post {
-  id        Int                @id @default(autoincrement())
-  title     String
-  content   String?
-  author    User               @relation(fields: [authorId], references: [id])
-  authorId  Int
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
 }

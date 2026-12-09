@@ -5,8 +5,16 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "contract:emit": "prisma contract emit"
+    "contract:emit": "prisma contract emit",
+    "migration:plan": "prisma migration plan",
+    "migrate": "prisma db migrate --advance-ref db",
+    "db:init": "prisma db init",
+    "db:update": "prisma db update",
+    "db:verify": "prisma db verify"
   },
   "keywords": [],
   "author": "",
@@ -34,7 +42,9 @@
     "@prisma/orm-postgres": "8.0.0-rc.28",
     "@prisma/orm-target-postgres": "8.0.0-rc.28",
     "@prisma/orm-toolchain": "8.0.0-rc.28",
+    "@types/express": "^5.0.6",
     "dotenv": "^18.0.10",
+    "express": "^5.3.0",
     "pg": "^8.23.1",
     "temporal-polyfill": "^1.0.9"
   }
