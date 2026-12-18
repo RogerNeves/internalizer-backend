@@ -1,10 +1,8 @@
 import { Router } from 'express';
-import { db } from '../../prisma/db';
+import { usersController } from './users.controller';
 
 export const usersRouter = Router();
 
-usersRouter.get('/', async (_req, res) => {
-  const users = await db.orm.public.User.all();
-  console.log(users)
-  res.json(users);
-});
+usersRouter.get('/', usersController.list);
+usersRouter.get('/:email', usersController.getByEmail);
+usersRouter.post('/', usersController.create);
